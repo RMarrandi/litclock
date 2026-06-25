@@ -1,0 +1,13 @@
+# Runtime artifacts (written on the device, never committed)
+*.log
+.adds/litclock/litclock.log
+litclock_weather
+
+# Release build output
+litclock-kobo.zip
+*.zip
+
+# OS cruft
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,6 @@
+# The Kobo runs BusyBox sh and parses the CSVs field-by-field; a stray CR from a
+# CRLF checkout breaks scripts and corrupts the last column. Force LF everywhere.
+* text=auto eol=lf
+
+# Binary asset (don't touch its bytes).
+*.png binary

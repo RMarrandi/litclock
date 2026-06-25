@@ -1,0 +1,35 @@
+# Kobo model -> landscape screen size, looked up by litclock.sh.
+# Format:  model|width|height|name
+#   model  = field 6 of /mnt/onboard/.kobo/version with leading 0s/dashes stripped
+#            (e.g. 00000000-0000-0000-0000-000000000330 -> 330). Same id Plato uses.
+#   width/height = pixels in the LANDSCAPE orientation litclock draws in.
+# Lines starting with # are ignored. Unknown models fall back to FBInk geometry.
+# Only the Kobo Glo (330) is hardware-verified; others are from known panels --
+# spot-check and correct as needed.
+310|800|600|Kobo Touch A/B
+320|800|600|Kobo Touch C
+340|800|600|Kobo Mini
+372|800|600|Kobo Touch 2.0
+330|1024|758|Kobo Glo
+360|1024|758|Kobo Aura
+375|1024|758|Kobo Aura Edition 2
+382|1024|758|Kobo Nia
+350|1440|1080|Kobo Aura HD
+370|1430|1080|Kobo Aura H2O
+374|1430|1080|Kobo Aura H2O Edition 2
+371|1448|1072|Kobo Glo HD
+376|1448|1072|Kobo Clara HD
+386|1448|1072|Kobo Clara 2E
+391|1448|1072|Kobo Clara BW
+395|1448|1072|Kobo Clara BW
+393|1448|1072|Kobo Clara Colour
+373|1872|1404|Kobo Aura ONE
+381|1872|1404|Kobo Aura ONE Limited Edition
+387|1872|1404|Kobo Elipsa
+389|1872|1404|Kobo Elipsa 2E
+377|1920|1440|Kobo Forma
+380|1920|1440|Kobo Forma 32GB
+383|1920|1440|Kobo Sage
+384|1680|1264|Kobo Libra H2O
+388|1680|1264|Kobo Libra 2
+390|1680|1264|Kobo Libra Colour
