@@ -16,8 +16,7 @@ cleanly back to the normal Kobo UI.
 ## Requirements
 
 This repository is an **overlay** — it contains only the literary-clock files. It expects a Kobo
-that already has a recent **One-Click Package** installed, specifically a build that bundles
-**KFMon** and **KOReader**, e.g. `OCP-Plato-0.9.45_KOReader-v2026.03`. From that install the clock
+that already has **KFMon** and **KOReader** installed, this has been tested on a **One-Click Package** `OCP-Plato-0.9.45_KOReader-v2026.03`. From that install the clock
 uses, at runtime:
 
 - `/.adds/koreader/fbink` — NiLuJe's [FBInk](https://github.com/NiLuJe/FBInk), to write the eInk framebuffer
