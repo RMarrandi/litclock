@@ -117,8 +117,12 @@ echo "model=${MODEL:-?} screen=${W}x${H}"
 LMARGIN=$((W * 5 / 100))
 RMARGIN=$((W * 5 / 100))
 SPLASH_TOP=$((H * 40 / 100))
-WX_TOP=$((H * 2 / 100));      WX_BOT=$((H - H * 6 / 100))   # weather: thin strip at top
-AT_TOP=$((H - H * 8 / 100));  AT_BOT=$((H * 15 / 1000))     # attribution: thin strip at bottom
+# Attribution sits in a band at the bottom; weather is the SAME-height band
+# mirrored to the top. A band must be at least as tall as its glyphs or fbink
+# fits nothing and draws blank -- a too-thin top strip is why weather used to
+# vanish while the (taller) attribution band rendered fine.
+AT_TOP=$((H - H * 8 / 100));  AT_BOT=$((H * 15 / 1000))     # attribution: band at bottom
+WX_TOP="$AT_BOT";             WX_BOT="$AT_TOP"              # weather: same band, at top
 # scale() maps a Glo-tuned pixel value (size/offset) onto this panel's height.
 scale() { echo $(( $1 * H / 758 )); }
 
@@ -197,8 +201,12 @@ while true; do
     fi
     sleep 1   # let the centered quote settle before the strips refresh
 
-    # Weather strip: thin BOUNDED box at the very top.
-    [ -n "$WEATHER" ] && "$FBINK" -q -m -t regular="$REG",size=$(scale 14),top="$WX_TOP",bottom="$WX_BOT",left="$LMARGIN",right="$RMARGIN",padding=BOTH "$WEATHER"
+    # Weather strip: BOUNDED band at the very top, same height as the attribution
+    # band below (a thinner band is too short for the glyphs and draws nothing).
+    if [ -n "$WEATHER" ]; then
+        "$FBINK" -q -m -t regular="$REG",size=$(scale 14),top="$WX_TOP",bottom="$WX_BOT",left="$LMARGIN",right="$RMARGIN",padding=BOTH "$WEATHER"
+        echo "weather fbink rc=$? text=$WEATHER"
+    fi
 
     # Attribution: smaller italic, thin BOUNDED box at the very bottom. top= MUST be
     # set too; with bottom= alone fbink makes a full-height box, top-aligns the text
